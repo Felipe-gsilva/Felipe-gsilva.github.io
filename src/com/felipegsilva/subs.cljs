@@ -15,3 +15,8 @@
  :app/theme
  (fn [db _]
    (:theme db)))
+
+(refx/reg-sub
+ :app/lang
+ (fn [db _]
+   (:lang db)))

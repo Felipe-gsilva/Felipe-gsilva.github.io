@@ -1,37 +1,353 @@
 <!doctype html>
-<html lang="en" style="scroll-behavior: smooth">
+<html lang="en" class="dark scroll-smooth">
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta
             name="description"
-            content="Felipe Gomes da Silva — Software Engineer & CS Undergraduate. Expert in high-performance systems, low-level computing, scalable architectures, and ML research."
+            content="Felipe Gomes da Silva — Software Engineer & Computer Vision Researcher. Backend, search, data-driven systems, generative AI, and NeRF research (VISAPP 2027, SIBGRAPI 2026)."
         />
         <meta name="author" content="Felipe Gomes da Silva" />
         <meta
             property="og:title"
-            content="Felipe Gomes da Silva — Software Engineer"
+            content="Felipe Gomes da Silva — Software Engineer & Researcher"
         />
         <meta
             property="og:description"
-            content="Software Engineer & CS Undergraduate. Expert in high-performance systems, low-level computing, scalable architectures, and ML research."
+            content="Software Engineer & Computer Vision Researcher. Backend, high-performance search, systems in C/Rust/Clojure, and NeRF research (VISAPP 2027, SIBGRAPI 2026)."
         />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://felipe-gsilva.github.io" />
         <meta name="twitter:card" content="summary" />
         <meta
             name="twitter:title"
-            content="Felipe Gomes da Silva — Software Engineer"
+            content="Felipe Gomes da Silva — Software Engineer & Researcher"
         />
         <meta
             name="twitter:description"
-            content="Software Engineer & CS Undergraduate. Expert in high-performance systems, low-level computing, scalable architectures, and ML research."
+            content="Software Engineer & Computer Vision Researcher. Backend, search, systems, generative AI, and NeRFs."
         />
-        <title>Felipe Gomes da Silva — Software Engineer</title>
+        <title>Felipe Gomes da Silva</title>
+        <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&family=IBM+Plex+Mono:wght@400;500&family=Karla:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap"
+            rel="stylesheet"
+        />
+
         <link rel="stylesheet" href="resources/css/bundle.css" />
+
+        <script>
+            (function () {
+                try {
+                    var params = new URLSearchParams(window.location.search);
+                    var qTheme = params.get("theme");
+                    var theme =
+                        qTheme === "light" || qTheme === "dark"
+                            ? qTheme
+                            : localStorage.getItem("theme") || "dark";
+                    if (theme === "dark") {
+                        document.documentElement.classList.add("dark");
+                    } else {
+                        document.documentElement.classList.remove("dark");
+                    }
+                } catch (e) {}
+            })();
+        </script>
+
+        <style>
+            html {
+                -webkit-font-smoothing: antialiased;
+                -moz-osx-font-smoothing: grayscale;
+                text-rendering: optimizeLegibility;
+            }
+
+            body,
+            .font-sans {
+                font-family: "Karla", ui-sans-serif, system-ui, -apple-system, sans-serif !important;
+            }
+
+            .font-serif {
+                font-family: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif !important;
+                font-optical-sizing: auto;
+            }
+
+            .font-mono {
+                font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace !important;
+            }
+
+            section[id] {
+                scroll-margin-top: 3.5rem;
+            }
+
+            .tabular-nums {
+                font-variant-numeric: tabular-nums;
+            }
+
+            ::selection {
+                background-color: rgba(184, 67, 46, 0.22);
+                color: inherit;
+            }
+
+            /* 1) Full-page archival drafting crosshair grid (uniform, never cuts abruptly) */
+            .drafting-grid-dark {
+                background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M16 13v6M13 16h6' stroke='%23ECEAE3' stroke-width='0.9' stroke-opacity='0.085'/%3E%3C/svg%3E");
+                background-size: 32px 32px;
+            }
+
+            .drafting-grid-light {
+                background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M16 13v6M13 16h6' stroke='%23141412' stroke-width='0.9' stroke-opacity='0.11'/%3E%3C/svg%3E");
+                background-size: 32px 32px;
+            }
+
+            /* 2) Wandering illuminated grid: vermilion reticles revealed only where the organic light beam passes */
+            @keyframes maskWanderA {
+                0% {
+                    -webkit-mask-position: 14% 12%;
+                    mask-position: 14% 12%;
+                }
+                25% {
+                    -webkit-mask-position: 78% 28%;
+                    mask-position: 78% 28%;
+                }
+                50% {
+                    -webkit-mask-position: 62% 76%;
+                    mask-position: 62% 76%;
+                }
+                75% {
+                    -webkit-mask-position: 18% 64%;
+                    mask-position: 18% 64%;
+                }
+                100% {
+                    -webkit-mask-position: 14% 12%;
+                    mask-position: 14% 12%;
+                }
+            }
+
+            .lit-grid-dark,
+            .lit-grid-light {
+                background-size: 32px 32px;
+                -webkit-mask-image: radial-gradient(
+                    420px circle,
+                    rgba(0, 0, 0, 1) 0%,
+                    rgba(0, 0, 0, 0.45) 45%,
+                    rgba(0, 0, 0, 0) 75%
+                );
+                mask-image: radial-gradient(
+                    420px circle,
+                    rgba(0, 0, 0, 1) 0%,
+                    rgba(0, 0, 0, 0.45) 45%,
+                    rgba(0, 0, 0, 0) 75%
+                );
+                -webkit-mask-repeat: no-repeat;
+                mask-repeat: no-repeat;
+                -webkit-mask-size: 760px 760px;
+                mask-size: 760px 760px;
+                animation: maskWanderA 29s ease-in-out infinite;
+            }
+
+            .lit-grid-dark {
+                background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M16 12.5v7M12.5 16h7' stroke='%23D96B52' stroke-width='1.1' stroke-opacity='0.42'/%3E%3C/svg%3E");
+            }
+
+            .lit-grid-light {
+                background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M16 12.5v7M12.5 16h7' stroke='%23B8432E' stroke-width='1.1' stroke-opacity='0.36'/%3E%3C/svg%3E");
+            }
+
+            /* 3) Soft wide optical light ribbon (no multiply muddiness, multi-stop anti-banding) */
+            @keyframes ribbonDriftA {
+                0% {
+                    transform: translate3d(-18vw, -8vh, 0) rotate(-14deg) scale(1);
+                }
+                35% {
+                    transform: translate3d(26vw, 14vh, 0) rotate(-6deg) scale(1.08);
+                }
+                70% {
+                    transform: translate3d(10vw, 52vh, 0) rotate(-18deg) scale(0.96);
+                }
+                100% {
+                    transform: translate3d(-18vw, -8vh, 0) rotate(-14deg) scale(1);
+                }
+            }
+
+            @keyframes ribbonDriftB {
+                0% {
+                    transform: translate3d(42vw, 48vh, 0) rotate(12deg) scale(1.04);
+                }
+                42% {
+                    transform: translate3d(-6vw, 32vh, 0) rotate(4deg) scale(0.95);
+                }
+                78% {
+                    transform: translate3d(34vw, 6vh, 0) rotate(16deg) scale(1.08);
+                }
+                100% {
+                    transform: translate3d(42vw, 48vh, 0) rotate(12deg) scale(1.04);
+                }
+            }
+
+            .light-ribbon {
+                position: absolute;
+                border-radius: 50%;
+                will-change: transform;
+            }
+
+            .light-ribbon-1-dark {
+                width: 820px;
+                height: 360px;
+                background: radial-gradient(
+                    ellipse at center,
+                    rgba(217, 107, 82, 0.11) 0%,
+                    rgba(217, 107, 82, 0.065) 26%,
+                    rgba(208, 152, 86, 0.03) 50%,
+                    rgba(208, 152, 86, 0.01) 68%,
+                    transparent 82%
+                );
+                filter: blur(55px);
+                animation: ribbonDriftA 29s ease-in-out infinite;
+            }
+
+            .light-ribbon-2-dark {
+                width: 740px;
+                height: 340px;
+                background: radial-gradient(
+                    ellipse at center,
+                    rgba(148, 168, 206, 0.075) 0%,
+                    rgba(148, 168, 206, 0.04) 28%,
+                    rgba(217, 107, 82, 0.018) 54%,
+                    transparent 80%
+                );
+                filter: blur(60px);
+                animation: ribbonDriftB 37s ease-in-out infinite;
+            }
+
+            .light-ribbon-1-light {
+                width: 860px;
+                height: 380px;
+                background: radial-gradient(
+                    ellipse at center,
+                    rgba(224, 122, 86, 0.14) 0%,
+                    rgba(224, 122, 86, 0.08) 28%,
+                    rgba(232, 182, 106, 0.045) 52%,
+                    rgba(232, 182, 106, 0.015) 68%,
+                    transparent 82%
+                );
+                filter: blur(50px);
+                animation: ribbonDriftA 29s ease-in-out infinite;
+            }
+
+            .light-ribbon-2-light {
+                width: 760px;
+                height: 350px;
+                background: radial-gradient(
+                    ellipse at center,
+                    rgba(236, 186, 102, 0.14) 0%,
+                    rgba(236, 186, 102, 0.075) 30%,
+                    rgba(130, 156, 198, 0.035) 56%,
+                    transparent 80%
+                );
+                filter: blur(55px);
+                animation: ribbonDriftB 37s ease-in-out infinite;
+            }
+
+            /* Subtle paper/film grain overlay — eliminates gradient banding completely */
+            .grain-overlay {
+                background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+                background-size: 180px 180px;
+            }
+
+            /* Choreographed Masthead mount entrance */
+            @keyframes editorialIn {
+                from {
+                    opacity: 0;
+                    transform: translateY(10px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            .enter-1 {
+                animation: editorialIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0s both;
+            }
+            .enter-2 {
+                animation: editorialIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
+            }
+            .enter-3 {
+                animation: editorialIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+            }
+            .enter-4 {
+                animation: editorialIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+            }
+
+            /* Calm staggered item scroll reveal (below the fold) */
+            .reveal-base {
+                opacity: 0;
+                transform: translateY(16px);
+                transition:
+                    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+                will-change: opacity, transform;
+            }
+
+            .reveal-visible {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            /* Choreographed mount stagger for items already inside the initial viewport */
+            .reveal-mount {
+                animation: editorialIn 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
+            }
+
+            /* Smooth grid-template-rows accordion */
+            .accordion-grid {
+                display: grid;
+                grid-template-rows: 0fr;
+                opacity: 0;
+                transition:
+                    grid-template-rows 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                    opacity 0.24s ease;
+            }
+
+            .accordion-grid[data-open="true"] {
+                grid-template-rows: 1fr;
+                opacity: 1;
+            }
+
+            .accordion-inner {
+                overflow: hidden;
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+                html {
+                    scroll-behavior: auto !important;
+                }
+                .lit-grid-dark,
+                .lit-grid-light,
+                .light-ribbon,
+                .enter-1,
+                .enter-2,
+                .enter-3,
+                .enter-4,
+                .reveal-mount {
+                    animation: none !important;
+                }
+                .reveal-base {
+                    opacity: 1 !important;
+                    transform: none !important;
+                    transition: none !important;
+                }
+                .accordion-grid {
+                    transition: none !important;
+                }
+            }
+        </style>
     </head>
-    <body>
-        <div id="app" />
+    <body class="bg-[#FAF9F5] text-[#141412] dark:bg-[#0E0E0D] dark:text-[#EFECE5]">
+        <div id="app"></div>
         <script src="resources/js/app.js"></script>
     </body>
 </html>
