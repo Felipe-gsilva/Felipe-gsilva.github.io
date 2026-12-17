@@ -35,7 +35,7 @@
                    :company "GoCache"
                    :url "https://gocache.com.br"
                    :period "Nov 2026 — Present"
-                   :summary "Backend engineering, performance, and CDN infrastructure."
+                   :summary "Full stack engineering, performance, and CDN infrastructure."
                    :bullets []
                    :stack nil}
                   {:id "vinellu"
@@ -227,7 +227,7 @@
                    :company "GoCache"
                    :url "https://gocache.com.br"
                    :period "Nov 2026 — Atual"
-                   :summary "Engenharia de software backend, performance e infraestrutura."
+                   :summary "Engenharia de software full stack, performance e infraestrutura."
                    :bullets []
                    :stack nil}
                   {:id "vinellu"

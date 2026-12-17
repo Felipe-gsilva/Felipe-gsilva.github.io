@@ -1,52 +1,31 @@
 <!doctype html>
-<html lang="en" class="dark scroll-smooth">
+<html lang="en" prefix="og: http://ogp.me/ns#" class="dark scroll-smooth">
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <meta
-            name="description"
-            content="Software Engineer & Computer Vision Researcher. Backend, high-performance search, generative AI, and NeRF research (VISAPP 2027, SIBGRAPI 2026)."
-        />
+        <meta name="title" content="Felipe Gomes da Silva — Software Engineer & Researcher" />
+        <meta name="description" content="Software Engineer & Computer Vision Researcher. Backend, high-performance search, generative AI, and NeRF research (VISAPP 2027, SIBGRAPI 2026)." />
         <meta name="author" content="Felipe Gomes da Silva" />
+        <meta name="image" content="https://felipe-gsilva.github.io/og-image.png" />
         <meta property="og:site_name" content="Felipe Gomes da Silva" />
-        <meta
-            property="og:title"
-            content="Felipe Gomes da Silva — Software Engineer & Researcher"
-        />
-        <meta
-            property="og:description"
-            content="Backend, search systems, generative AI, and NeRF research at UNESP/LIPAI (VISAPP 2027, SIBGRAPI 2026)."
-        />
+        <meta property="og:locale" content="en_US" />
+        <meta property="og:title" content="Felipe Gomes da Silva — Software Engineer & Researcher" />
+        <meta property="og:description" content="Backend, search systems, generative AI, and NeRF research at UNESP/LIPAI (VISAPP 2027, SIBGRAPI 2026)." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://felipe-gsilva.github.io/" />
-        <meta
-            property="og:image"
-            content="https://felipe-gsilva.github.io/og-image.png"
-        />
-        <meta
-            property="og:image:secure_url"
-            content="https://felipe-gsilva.github.io/og-image.png"
-        />
+        <meta property="og:image" content="https://felipe-gsilva.github.io/og-image.png" />
+        <meta property="og:image:url" content="https://felipe-gsilva.github.io/og-image.png" />
+        <meta property="og:image:secure_url" content="https://felipe-gsilva.github.io/og-image.png" />
         <meta property="og:image:type" content="image/png" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
-        <meta
-            property="og:image:alt"
-            content="Felipe Gomes da Silva — Software Engineer & Computer Vision Researcher"
-        />
+        <meta property="og:image:alt" content="Felipe Gomes da Silva — Software Engineer & Computer Vision Researcher" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta
-            name="twitter:title"
-            content="Felipe Gomes da Silva — Software Engineer & Researcher"
-        />
-        <meta
-            name="twitter:description"
-            content="Backend, search systems, generative AI, and NeRF research at UNESP/LIPAI (VISAPP 2027, SIBGRAPI 2026)."
-        />
-        <meta
-            name="twitter:image"
-            content="https://felipe-gsilva.github.io/og-image.png"
-        />
+        <meta name="twitter:title" content="Felipe Gomes da Silva — Software Engineer & Researcher" />
+        <meta name="twitter:description" content="Backend, search systems, generative AI, and NeRF research at UNESP/LIPAI (VISAPP 2027, SIBGRAPI 2026)." />
+        <meta name="twitter:image" content="https://felipe-gsilva.github.io/og-image.png" />
+        <meta name="twitter:image:alt" content="Felipe Gomes da Silva — Software Engineer & Computer Vision Researcher" />
+        <link rel="image_src" href="https://felipe-gsilva.github.io/og-image.png" />
         <link rel="canonical" href="https://felipe-gsilva.github.io/" />
         <title>Felipe Gomes da Silva</title>
         <link rel="icon" type="image/svg+xml" href="favicon.svg" />
@@ -54,7 +33,7 @@
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link
-            href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&family=IBM+Plex+Mono:wght@400;500&family=Karla:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap"
+            href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500;600&family=Karla:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap"
             rel="stylesheet"
         />
 
@@ -80,8 +59,6 @@
 
         <style>
             html {
-                -webkit-font-smoothing: antialiased;
-                -moz-osx-font-smoothing: grayscale;
                 text-rendering: optimizeLegibility;
             }
 
@@ -112,72 +89,188 @@
                 color: inherit;
             }
 
-            /* 1) Full-page archival drafting crosshair grid (uniform, never cuts abruptly) */
-            .drafting-grid-dark {
-                background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M16 13v6M13 16h6' stroke='%23ECEAE3' stroke-width='0.9' stroke-opacity='0.085'/%3E%3C/svg%3E");
-                background-size: 32px 32px;
-            }
-
-            .drafting-grid-light {
-                background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M16 13v6M13 16h6' stroke='%23141412' stroke-width='0.9' stroke-opacity='0.11'/%3E%3C/svg%3E");
-                background-size: 32px 32px;
-            }
-
-            /* 2) Wandering illuminated grid: vermilion reticles revealed only where the organic light beam passes */
-            @keyframes maskWanderA {
-                0% {
-                    -webkit-mask-position: 14% 12%;
-                    mask-position: 14% 12%;
+            /* 1) Living architectural micro-glyph grid — 100% GPU compositor-friendly (zero runtime blur shaders!) */
+            @keyframes glyphPhase1 {
+                0%,
+                38% {
+                    opacity: 1;
                 }
-                25% {
-                    -webkit-mask-position: 78% 28%;
-                    mask-position: 78% 28%;
-                }
-                50% {
-                    -webkit-mask-position: 62% 76%;
-                    mask-position: 62% 76%;
-                }
-                75% {
-                    -webkit-mask-position: 18% 64%;
-                    mask-position: 18% 64%;
+                50%,
+                88% {
+                    opacity: 0;
                 }
                 100% {
-                    -webkit-mask-position: 14% 12%;
-                    mask-position: 14% 12%;
+                    opacity: 1;
                 }
             }
 
-            .lit-grid-dark,
-            .lit-grid-light {
-                background-size: 32px 32px;
+            @keyframes glyphPhase2 {
+                0%,
+                38% {
+                    opacity: 0;
+                }
+                50%,
+                88% {
+                    opacity: 1;
+                }
+                100% {
+                    opacity: 0;
+                }
+            }
+
+            .glyph-tile {
+                background-size: 128px 128px;
+                will-change: opacity;
+            }
+
+            .glyph-cycle-a1 {
+                animation: glyphPhase1 11s ease-in-out infinite;
+            }
+            .glyph-cycle-a2 {
+                animation: glyphPhase2 11s ease-in-out infinite;
+            }
+            .glyph-cycle-b1 {
+                animation: glyphPhase1 15s ease-in-out -5s infinite;
+            }
+            .glyph-cycle-b2 {
+                animation: glyphPhase2 15s ease-in-out -5s infinite;
+            }
+
+            /* Base micro-glyph layers — Dark */
+            .glyph-a1-dark {
+                background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128' viewBox='0 0 128 128'%3E%3Cg fill='none' stroke='%23ECEAE3' stroke-width='0.95' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='0.14'%3E%3Cpath d='M16 14.2v3.6M14.2 16h3.6'/%3E%3Cpath d='M78.6 14.6l2.8 2.8M81.4 14.6l-2.8 2.8'/%3E%3Cpath d='M46.7 49.3V46.7h2.6'/%3E%3Cpath d='M112 46.2v3.6M110.2 48h3.6'/%3E%3Ccircle cx='16' cy='80' r='1.35'/%3E%3Cpath d='M78.7 81.3h2.6v-2.6'/%3E%3Cpath d='M46.6 110.6l2.8 2.8M49.4 110.6l-2.8 2.8'/%3E%3Cpath d='M112 110.3l1.7 1.7-1.7 1.7-1.7-1.7Z'/%3E%3C/g%3E%3C/svg%3E");
+            }
+            .glyph-a2-dark {
+                background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128' viewBox='0 0 128 128'%3E%3Cg fill='none' stroke='%23ECEAE3' stroke-width='0.95' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='0.14'%3E%3Ccircle cx='16' cy='16' r='1.35'/%3E%3Cpath d='M48 46.2v3.6M46.2 48h3.6'/%3E%3Cpath d='M110.2 48h3.6'/%3E%3Cpath d='M14.6 78.6l2.8 2.8M17.4 78.6l-2.8 2.8'/%3E%3Cpath d='M80 78.3l1.7 1.7-1.7 1.7-1.7-1.7Z'/%3E%3Cpath d='M112 110.2v3.6M110.2 112h3.6'/%3E%3C/g%3E%3Cg fill='%23ECEAE3' fill-opacity='0.17'%3E%3Ccircle cx='80' cy='16' r='0.9'/%3E%3Ccircle cx='48' cy='112' r='0.9'/%3E%3C/g%3E%3C/svg%3E");
+            }
+            .glyph-b1-dark {
+                background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128' viewBox='0 0 128 128'%3E%3Cg fill='none' stroke='%23ECEAE3' stroke-width='0.95' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='0.14'%3E%3Ccircle cx='112' cy='16' r='1.35'/%3E%3Cpath d='M14.2 48h3.6'/%3E%3Cpath d='M48 78.2v3.6M46.2 80h3.6'/%3E%3Cpath d='M78.2 112h3.6'/%3E%3C/g%3E%3Cg fill='%23ECEAE3' fill-opacity='0.17'%3E%3Ccircle cx='48' cy='16' r='0.9'/%3E%3Ccircle cx='80' cy='48' r='0.9'/%3E%3Ccircle cx='112' cy='80' r='0.9'/%3E%3Ccircle cx='16' cy='112' r='0.9'/%3E%3C/g%3E%3C/svg%3E");
+            }
+            .glyph-b2-dark {
+                background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128' viewBox='0 0 128 128'%3E%3Cg fill='none' stroke='%23ECEAE3' stroke-width='0.95' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='0.14'%3E%3Cpath d='M48 14.2v3.6M46.2 16h3.6'/%3E%3Cpath d='M110.6 14.6l2.8 2.8M113.4 14.6l-2.8 2.8'/%3E%3Cpath d='M14.7 49.3h2.6v-2.6'/%3E%3Cpath d='M80 46.3l1.7 1.7-1.7 1.7-1.7-1.7Z'/%3E%3Ccircle cx='48' cy='80' r='1.35'/%3E%3Cpath d='M110.7 81.3V78.7h2.6'/%3E%3Cpath d='M16 110.2v3.6M14.2 112h3.6'/%3E%3Cpath d='M78.6 110.6l2.8 2.8M81.4 110.6l-2.8 2.8'/%3E%3C/g%3E%3C/svg%3E");
+            }
+
+            /* Pre-blurred static tile (baked once into 128x128 SVG — zero runtime blur cost on scroll!) */
+            .glyph-blurred-dark {
+                background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128' viewBox='0 0 128 128'%3E%3Cdefs%3E%3Cfilter id='b' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeGaussianBlur stdDeviation='2.4'/%3E%3C/filter%3E%3C/defs%3E%3Cg filter='url(%23b)'%3E%3Cg fill='none' stroke='%23ECEAE3' stroke-width='1.5' stroke-linecap='round' stroke-opacity='0.22'%3E%3Cpath d='M16 14v4M14 16h4'/%3E%3Cpath d='M78.5 14.5l3 3M81.5 14.5l-3 3'/%3E%3Ccircle cx='112' cy='16' r='1.6'/%3E%3Cpath d='M14 48h4'/%3E%3Cpath d='M48 78v4M46 80h4'/%3E%3Cpath d='M112 46v4M110 48h4'/%3E%3Ccircle cx='16' cy='80' r='1.6'/%3E%3Cpath d='M78 112h4'/%3E%3Cpath d='M112 110l2 2-2 2-2-2Z'/%3E%3C/g%3E%3Cg fill='%23ECEAE3' fill-opacity='0.24'%3E%3Ccircle cx='48' cy='16' r='1.3'/%3E%3Ccircle cx='80' cy='48' r='1.3'/%3E%3Ccircle cx='112' cy='80' r='1.3'/%3E%3Ccircle cx='16' cy='112' r='1.3'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+                background-size: 128px 128px;
+                will-change: opacity;
+            }
+
+            /* Base micro-glyph layers — Light */
+            .glyph-a1-light {
+                background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128' viewBox='0 0 128 128'%3E%3Cg fill='none' stroke='%23141412' stroke-width='0.95' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='0.14'%3E%3Cpath d='M16 14.2v3.6M14.2 16h3.6'/%3E%3Cpath d='M78.6 14.6l2.8 2.8M81.4 14.6l-2.8 2.8'/%3E%3Cpath d='M46.7 49.3V46.7h2.6'/%3E%3Cpath d='M112 46.2v3.6M110.2 48h3.6'/%3E%3Ccircle cx='16' cy='80' r='1.35'/%3E%3Cpath d='M78.7 81.3h2.6v-2.6'/%3E%3Cpath d='M46.6 110.6l2.8 2.8M49.4 110.6l-2.8 2.8'/%3E%3Cpath d='M112 110.3l1.7 1.7-1.7 1.7-1.7-1.7Z'/%3E%3C/g%3E%3C/svg%3E");
+            }
+            .glyph-a2-light {
+                background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128' viewBox='0 0 128 128'%3E%3Cg fill='none' stroke='%23141412' stroke-width='0.95' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='0.14'%3E%3Ccircle cx='16' cy='16' r='1.35'/%3E%3Cpath d='M48 46.2v3.6M46.2 48h3.6'/%3E%3Cpath d='M110.2 48h3.6'/%3E%3Cpath d='M14.6 78.6l2.8 2.8M17.4 78.6l-2.8 2.8'/%3E%3Cpath d='M80 78.3l1.7 1.7-1.7 1.7-1.7-1.7Z'/%3E%3Cpath d='M112 110.2v3.6M110.2 112h3.6'/%3E%3C/g%3E%3Cg fill='%23141412' fill-opacity='0.17'%3E%3Ccircle cx='80' cy='16' r='0.9'/%3E%3Ccircle cx='48' cy='112' r='0.9'/%3E%3C/g%3E%3C/svg%3E");
+            }
+            .glyph-b1-light {
+                background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128' viewBox='0 0 128 128'%3E%3Cg fill='none' stroke='%23141412' stroke-width='0.95' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='0.14'%3E%3Ccircle cx='112' cy='16' r='1.35'/%3E%3Cpath d='M14.2 48h3.6'/%3E%3Cpath d='M48 78.2v3.6M46.2 80h3.6'/%3E%3Cpath d='M78.2 112h3.6'/%3E%3C/g%3E%3Cg fill='%23141412' fill-opacity='0.17'%3E%3Ccircle cx='48' cy='16' r='0.9'/%3E%3Ccircle cx='80' cy='48' r='0.9'/%3E%3Ccircle cx='112' cy='80' r='0.9'/%3E%3Ccircle cx='16' cy='112' r='0.9'/%3E%3C/g%3E%3C/svg%3E");
+            }
+            .glyph-b2-light {
+                background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128' viewBox='0 0 128 128'%3E%3Cg fill='none' stroke='%23141412' stroke-width='0.95' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='0.14'%3E%3Cpath d='M48 14.2v3.6M46.2 16h3.6'/%3E%3Cpath d='M110.6 14.6l2.8 2.8M113.4 14.6l-2.8 2.8'/%3E%3Cpath d='M14.7 49.3h2.6v-2.6'/%3E%3Cpath d='M80 46.3l1.7 1.7-1.7 1.7-1.7-1.7Z'/%3E%3Ccircle cx='48' cy='80' r='1.35'/%3E%3Cpath d='M110.7 81.3V78.7h2.6'/%3E%3Cpath d='M16 110.2v3.6M14.2 112h3.6'/%3E%3Cpath d='M78.6 110.6l2.8 2.8M81.4 110.6l-2.8 2.8'/%3E%3C/g%3E%3C/svg%3E");
+            }
+
+            .glyph-blurred-light {
+                background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128' viewBox='0 0 128 128'%3E%3Cdefs%3E%3Cfilter id='b' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeGaussianBlur stdDeviation='2.4'/%3E%3C/filter%3E%3C/defs%3E%3Cg filter='url(%23b)'%3E%3Cg fill='none' stroke='%23141412' stroke-width='1.5' stroke-linecap='round' stroke-opacity='0.22'%3E%3Cpath d='M16 14v4M14 16h4'/%3E%3Cpath d='M78.5 14.5l3 3M81.5 14.5l-3 3'/%3E%3Ccircle cx='112' cy='16' r='1.6'/%3E%3Cpath d='M14 48h4'/%3E%3Cpath d='M48 78v4M46 80h4'/%3E%3Cpath d='M112 46v4M110 48h4'/%3E%3Ccircle cx='16' cy='80' r='1.6'/%3E%3Cpath d='M78 112h4'/%3E%3Cpath d='M112 110l2 2-2 2-2-2Z'/%3E%3C/g%3E%3Cg fill='%23141412' fill-opacity='0.24'%3E%3Ccircle cx='48' cy='16' r='1.3'/%3E%3Ccircle cx='80' cy='48' r='1.3'/%3E%3Ccircle cx='112' cy='80' r='1.3'/%3E%3Ccircle cx='16' cy='112' r='1.3'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+                background-size: 128px 128px;
+                will-change: opacity;
+            }
+
+            /* 2) Static radial header spotlight on vermilion micro-glyphs (zero mask-position repaints!) */
+            .lit-grid-mask {
                 -webkit-mask-image: radial-gradient(
-                    420px circle,
+                    520px circle at 28% 20%,
                     rgba(0, 0, 0, 1) 0%,
-                    rgba(0, 0, 0, 0.45) 45%,
-                    rgba(0, 0, 0, 0) 75%
+                    rgba(0, 0, 0, 0.52) 45%,
+                    rgba(0, 0, 0, 0) 76%
                 );
                 mask-image: radial-gradient(
-                    420px circle,
+                    520px circle at 28% 20%,
                     rgba(0, 0, 0, 1) 0%,
-                    rgba(0, 0, 0, 0.45) 45%,
-                    rgba(0, 0, 0, 0) 75%
+                    rgba(0, 0, 0, 0.52) 45%,
+                    rgba(0, 0, 0, 0) 76%
                 );
-                -webkit-mask-repeat: no-repeat;
-                mask-repeat: no-repeat;
-                -webkit-mask-size: 760px 760px;
-                mask-size: 760px 760px;
-                animation: maskWanderA 29s ease-in-out infinite;
+                will-change: opacity;
             }
 
-            .lit-grid-dark {
-                background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M16 12.5v7M12.5 16h7' stroke='%23D96B52' stroke-width='1.1' stroke-opacity='0.42'/%3E%3C/svg%3E");
+            /* Illuminated vermilion micro-glyph layers — Dark (syncs with base morphing) */
+            .lit-a1-dark {
+                background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128' viewBox='0 0 128 128'%3E%3Cg fill='none' stroke='%23EB7B62' stroke-width='1.15' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='0.62'%3E%3Cpath d='M16 14.2v3.6M14.2 16h3.6'/%3E%3Cpath d='M78.6 14.6l2.8 2.8M81.4 14.6l-2.8 2.8'/%3E%3Cpath d='M46.7 49.3V46.7h2.6'/%3E%3Cpath d='M112 46.2v3.6M110.2 48h3.6'/%3E%3Ccircle cx='16' cy='80' r='1.35'/%3E%3Cpath d='M78.7 81.3h2.6v-2.6'/%3E%3Cpath d='M46.6 110.6l2.8 2.8M49.4 110.6l-2.8 2.8'/%3E%3Cpath d='M112 110.3l1.7 1.7-1.7 1.7-1.7-1.7Z'/%3E%3C/g%3E%3C/svg%3E");
+            }
+            .lit-a2-dark {
+                background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128' viewBox='0 0 128 128'%3E%3Cg fill='none' stroke='%23EB7B62' stroke-width='1.15' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='0.62'%3E%3Ccircle cx='16' cy='16' r='1.35'/%3E%3Cpath d='M48 46.2v3.6M46.2 48h3.6'/%3E%3Cpath d='M110.2 48h3.6'/%3E%3Cpath d='M14.6 78.6l2.8 2.8M17.4 78.6l-2.8 2.8'/%3E%3Cpath d='M80 78.3l1.7 1.7-1.7 1.7-1.7-1.7Z'/%3E%3Cpath d='M112 110.2v3.6M110.2 112h3.6'/%3E%3C/g%3E%3Cg fill='%23EB7B62' fill-opacity='0.70'%3E%3Ccircle cx='80' cy='16' r='1'/%3E%3Ccircle cx='48' cy='112' r='1'/%3E%3C/g%3E%3C/svg%3E");
+            }
+            .lit-b1-dark {
+                background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128' viewBox='0 0 128 128'%3E%3Cg fill='none' stroke='%23EB7B62' stroke-width='1.15' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='0.62'%3E%3Ccircle cx='112' cy='16' r='1.35'/%3E%3Cpath d='M14.2 48h3.6'/%3E%3Cpath d='M48 78.2v3.6M46.2 80h3.6'/%3E%3Cpath d='M78.2 112h3.6'/%3E%3C/g%3E%3Cg fill='%23EB7B62' fill-opacity='0.70'%3E%3Ccircle cx='48' cy='16' r='1'/%3E%3Ccircle cx='80' cy='48' r='1'/%3E%3Ccircle cx='112' cy='80' r='1'/%3E%3Ccircle cx='16' cy='112' r='1'/%3E%3C/g%3E%3C/svg%3E");
+            }
+            .lit-b2-dark {
+                background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128' viewBox='0 0 128 128'%3E%3Cg fill='none' stroke='%23EB7B62' stroke-width='1.15' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='0.62'%3E%3Cpath d='M48 14.2v3.6M46.2 16h3.6'/%3E%3Cpath d='M110.6 14.6l2.8 2.8M113.4 14.6l-2.8 2.8'/%3E%3Cpath d='M14.7 49.3h2.6v-2.6'/%3E%3Cpath d='M80 46.3l1.7 1.7-1.7 1.7-1.7-1.7Z'/%3E%3Ccircle cx='48' cy='80' r='1.35'/%3E%3Cpath d='M110.7 81.3V78.7h2.6'/%3E%3Cpath d='M16 110.2v3.6M14.2 112h3.6'/%3E%3Cpath d='M78.6 110.6l2.8 2.8M81.4 110.6l-2.8 2.8'/%3E%3C/g%3E%3C/svg%3E");
             }
 
-            .lit-grid-light {
-                background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M16 12.5v7M12.5 16h7' stroke='%23B8432E' stroke-width='1.1' stroke-opacity='0.36'/%3E%3C/svg%3E");
+            /* Illuminated/inked vermilion micro-glyph layers — Light (deeper ink on paper) */
+            .lit-a1-light {
+                background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128' viewBox='0 0 128 128'%3E%3Cg fill='none' stroke='%239E2D1A' stroke-width='1.15' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='0.64'%3E%3Cpath d='M16 14.2v3.6M14.2 16h3.6'/%3E%3Cpath d='M78.6 14.6l2.8 2.8M81.4 14.6l-2.8 2.8'/%3E%3Cpath d='M46.7 49.3V46.7h2.6'/%3E%3Cpath d='M112 46.2v3.6M110.2 48h3.6'/%3E%3Ccircle cx='16' cy='80' r='1.35'/%3E%3Cpath d='M78.7 81.3h2.6v-2.6'/%3E%3Cpath d='M46.6 110.6l2.8 2.8M49.4 110.6l-2.8 2.8'/%3E%3Cpath d='M112 110.3l1.7 1.7-1.7 1.7-1.7-1.7Z'/%3E%3C/g%3E%3C/svg%3E");
+            }
+            .lit-a2-light {
+                background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128' viewBox='0 0 128 128'%3E%3Cg fill='none' stroke='%239E2D1A' stroke-width='1.15' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='0.64'%3E%3Ccircle cx='16' cy='16' r='1.35'/%3E%3Cpath d='M48 46.2v3.6M46.2 48h3.6'/%3E%3Cpath d='M110.2 48h3.6'/%3E%3Cpath d='M14.6 78.6l2.8 2.8M17.4 78.6l-2.8 2.8'/%3E%3Cpath d='M80 78.3l1.7 1.7-1.7 1.7-1.7-1.7Z'/%3E%3Cpath d='M112 110.2v3.6M110.2 112h3.6'/%3E%3C/g%3E%3Cg fill='%239E2D1A' fill-opacity='0.72'%3E%3Ccircle cx='80' cy='16' r='1'/%3E%3Ccircle cx='48' cy='112' r='1'/%3E%3C/g%3E%3C/svg%3E");
+            }
+            .lit-b1-light {
+                background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128' viewBox='0 0 128 128'%3E%3Cg fill='none' stroke='%239E2D1A' stroke-width='1.15' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='0.64'%3E%3Ccircle cx='112' cy='16' r='1.35'/%3E%3Cpath d='M14.2 48h3.6'/%3E%3Cpath d='M48 78.2v3.6M46.2 80h3.6'/%3E%3Cpath d='M78.2 112h3.6'/%3E%3C/g%3E%3Cg fill='%239E2D1A' fill-opacity='0.72'%3E%3Ccircle cx='48' cy='16' r='1'/%3E%3Ccircle cx='80' cy='48' r='1'/%3E%3Ccircle cx='112' cy='80' r='1'/%3E%3Ccircle cx='16' cy='112' r='1'/%3E%3C/g%3E%3C/svg%3E");
+            }
+            .lit-b2-light {
+                background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128' viewBox='0 0 128 128'%3E%3Cg fill='none' stroke='%239E2D1A' stroke-width='1.15' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='0.64'%3E%3Cpath d='M48 14.2v3.6M46.2 16h3.6'/%3E%3Cpath d='M110.6 14.6l2.8 2.8M113.4 14.6l-2.8 2.8'/%3E%3Cpath d='M14.7 49.3h2.6v-2.6'/%3E%3Cpath d='M80 46.3l1.7 1.7-1.7 1.7-1.7-1.7Z'/%3E%3Ccircle cx='48' cy='80' r='1.35'/%3E%3Cpath d='M110.7 81.3V78.7h2.6'/%3E%3Cpath d='M16 110.2v3.6M14.2 112h3.6'/%3E%3Cpath d='M78.6 110.6l2.8 2.8M81.4 110.6l-2.8 2.8'/%3E%3C/g%3E%3C/svg%3E");
             }
 
-            /* 3) Soft wide optical light ribbon (no multiply muddiness, multi-stop anti-banding) */
+            /* Pure soft radial gradients (no expensive CSS filter: blur or mix-blend-mode!) */
+            .header-glow-dark {
+                background: radial-gradient(
+                    66% 52% at 28% 12%,
+                    rgba(235, 123, 98, 0.22) 0%,
+                    rgba(218, 152, 86, 0.11) 30%,
+                    rgba(148, 168, 206, 0.04) 56%,
+                    transparent 78%
+                );
+                will-change: opacity;
+            }
+
+            .header-glow-light {
+                background: radial-gradient(
+                    66% 52% at 28% 12%,
+                    rgba(138, 52, 36, 0.16) 0%,
+                    rgba(104, 80, 60, 0.095) 30%,
+                    rgba(62, 74, 96, 0.04) 56%,
+                    transparent 78%
+                );
+                will-change: opacity;
+            }
+
+            /* Soft feathered reading veil over blurred background (intensifies on scroll) */
+            .reading-veil-dark {
+                background: linear-gradient(
+                    90deg,
+                    rgba(14, 14, 13, 0.22) 0%,
+                    rgba(14, 14, 13, 0.56) 22%,
+                    rgba(14, 14, 13, 0.62) 50%,
+                    rgba(14, 14, 13, 0.56) 78%,
+                    rgba(14, 14, 13, 0.22) 100%
+                );
+                will-change: opacity;
+            }
+
+            .reading-veil-light {
+                background: linear-gradient(
+                    90deg,
+                    rgba(250, 249, 245, 0.24) 0%,
+                    rgba(250, 249, 245, 0.58) 22%,
+                    rgba(250, 249, 245, 0.64) 50%,
+                    rgba(250, 249, 245, 0.58) 78%,
+                    rgba(250, 249, 245, 0.24) 100%
+                );
+                will-change: opacity;
+            }
+
+            /* 3) Soft wide optical light ribbons — GPU transform-only (no blur filter!) */
             @keyframes ribbonDriftA {
                 0% {
                     transform: translate3d(-18vw, -8vh, 0) rotate(-14deg) scale(1);
@@ -215,67 +308,57 @@
             }
 
             .light-ribbon-1-dark {
-                width: 820px;
-                height: 360px;
+                width: 980px;
+                height: 480px;
                 background: radial-gradient(
                     ellipse at center,
-                    rgba(217, 107, 82, 0.11) 0%,
-                    rgba(217, 107, 82, 0.065) 26%,
-                    rgba(208, 152, 86, 0.03) 50%,
-                    rgba(208, 152, 86, 0.01) 68%,
-                    transparent 82%
+                    rgba(235, 123, 98, 0.14) 0%,
+                    rgba(235, 123, 98, 0.08) 25%,
+                    rgba(218, 158, 88, 0.035) 48%,
+                    rgba(218, 158, 88, 0.01) 66%,
+                    transparent 78%
                 );
-                filter: blur(55px);
                 animation: ribbonDriftA 29s ease-in-out infinite;
             }
 
             .light-ribbon-2-dark {
-                width: 740px;
-                height: 340px;
+                width: 900px;
+                height: 460px;
                 background: radial-gradient(
                     ellipse at center,
-                    rgba(148, 168, 206, 0.075) 0%,
-                    rgba(148, 168, 206, 0.04) 28%,
-                    rgba(217, 107, 82, 0.018) 54%,
-                    transparent 80%
+                    rgba(156, 178, 218, 0.095) 0%,
+                    rgba(156, 178, 218, 0.048) 28%,
+                    rgba(235, 123, 98, 0.02) 52%,
+                    transparent 76%
                 );
-                filter: blur(60px);
                 animation: ribbonDriftB 37s ease-in-out infinite;
             }
 
             .light-ribbon-1-light {
-                width: 860px;
-                height: 380px;
+                width: 980px;
+                height: 480px;
                 background: radial-gradient(
                     ellipse at center,
-                    rgba(224, 122, 86, 0.14) 0%,
-                    rgba(224, 122, 86, 0.08) 28%,
-                    rgba(232, 182, 106, 0.045) 52%,
-                    rgba(232, 182, 106, 0.015) 68%,
-                    transparent 82%
+                    rgba(136, 52, 36, 0.13) 0%,
+                    rgba(136, 52, 36, 0.075) 26%,
+                    rgba(98, 78, 58, 0.038) 50%,
+                    rgba(98, 78, 58, 0.012) 66%,
+                    transparent 78%
                 );
-                filter: blur(50px);
                 animation: ribbonDriftA 29s ease-in-out infinite;
             }
 
             .light-ribbon-2-light {
-                width: 760px;
-                height: 350px;
+                width: 900px;
+                height: 460px;
                 background: radial-gradient(
                     ellipse at center,
-                    rgba(236, 186, 102, 0.14) 0%,
-                    rgba(236, 186, 102, 0.075) 30%,
-                    rgba(130, 156, 198, 0.035) 56%,
-                    transparent 80%
+                    rgba(56, 68, 92, 0.11) 0%,
+                    rgba(56, 68, 92, 0.058) 28%,
+                    rgba(128, 62, 42, 0.024) 52%,
+                    transparent 76%
                 );
-                filter: blur(55px);
                 animation: ribbonDriftB 37s ease-in-out infinite;
-            }
-
-            /* Subtle paper/film grain overlay — eliminates gradient banding completely */
-            .grain-overlay {
-                background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-                background-size: 180px 180px;
             }
 
             /* Choreographed Masthead mount entrance */
@@ -346,8 +429,9 @@
                 html {
                     scroll-behavior: auto !important;
                 }
-                .lit-grid-dark,
-                .lit-grid-light,
+                .lit-grid-mask,
+                .glyph-cycle-a1,
+                .glyph-cycle-b1,
                 .light-ribbon,
                 .enter-1,
                 .enter-2,
@@ -355,6 +439,11 @@
                 .enter-4,
                 .reveal-mount {
                     animation: none !important;
+                }
+                .glyph-cycle-a2,
+                .glyph-cycle-b2 {
+                    animation: none !important;
+                    opacity: 0 !important;
                 }
                 .reveal-base {
                     opacity: 1 !important;
@@ -367,7 +456,7 @@
             }
         </style>
     </head>
-    <body class="bg-[#FAF9F5] text-[#141412] dark:bg-[#0E0E0D] dark:text-[#EFECE5]">
+    <body class="bg-[#FAF9F5] text-[#0A0A09] dark:bg-[#0E0E0D] dark:text-[#FAF8F4]">
         <div id="app"></div>
         <script src="resources/js/app.js"></script>
     </body>

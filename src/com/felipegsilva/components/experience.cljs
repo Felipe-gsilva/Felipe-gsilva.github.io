@@ -10,7 +10,7 @@
   (let [{:keys [title company url period summary bullets stack]} item
         expandable? (boolean (seq bullets))]
     (d/article {:class (str "transition-opacity duration-200 "
-                            "md:group-hover/list:opacity-45 md:hover:!opacity-100")}
+                            "md:group-hover/list:opacity-75 md:hover:!opacity-100")}
                ;; Main scannable row
                (d/div {:class "flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1"}
                       (d/div {:class "flex flex-wrap items-baseline gap-x-2"}
@@ -18,39 +18,39 @@
                                (d/a {:href url
                                      :target "_blank"
                                      :rel "noopener noreferrer"
-                                     :class (str "font-medium text-[15px] underline decoration-1 underline-offset-4 transition-colors "
+                                     :class (str "font-bold text-[17px] sm:text-[18px] underline decoration-1 underline-offset-4 transition-colors "
                                                  (if is-dark?
-                                                   "text-[#EFECE5] decoration-[#3D3C37] hover:decoration-[#D96B52] hover:text-[#D96B52]"
-                                                   "text-[#141412] decoration-[#C8C4B8] hover:decoration-[#B8432E] hover:text-[#B8432E]"))}
+                                                   "text-[#FFFFFF] decoration-[#8A867A] hover:decoration-[#EB7B62] hover:text-[#EB7B62]"
+                                                   "text-[#090908] decoration-[#8A8577] hover:decoration-[#A8321D] hover:text-[#A8321D]"))}
                                     company)
-                               (d/span {:class (str "font-medium text-[15px] "
-                                                    (if is-dark? "text-[#EFECE5]" "text-[#141412]"))}
+                               (d/span {:class (str "font-bold text-[17px] sm:text-[18px] "
+                                                    (if is-dark? "text-[#FFFFFF]" "text-[#090908]"))}
                                        company))
-                             (d/span {:class (str "text-sm "
-                                                  (if is-dark? "text-[#A8A59B]" "text-[#5F5D56]"))}
+                             (d/span {:class (str "text-[15.5px] sm:text-base font-medium "
+                                                  (if is-dark? "text-[#E6E2D8]" "text-[#22211D]"))}
                                      (str "— " title)))
 
                       (d/div {:class "flex items-center gap-3 flex-shrink-0"}
-                             (d/span {:class (str "font-mono text-xs tabular-nums "
-                                                  (if is-dark? "text-[#8E8B82]" "text-[#5F5D56]"))}
+                             (d/span {:class (str "font-mono font-medium text-[13px] tabular-nums "
+                                                  (if is-dark? "text-[#D0CCC1]" "text-[#383731]"))}
                                      period)
                              (when expandable?
                                (d/button {:type "button"
                                           :on-click on-toggle
                                           :aria-expanded expanded?
                                           :aria-label (str "Toggle details for " company)
-                                          :class (str "font-mono text-sm leading-none w-5 h-5 inline-flex items-center justify-center transition-colors "
+                                          :class (str "font-mono font-bold text-base leading-none w-6 h-6 inline-flex items-center justify-center transition-colors "
                                                       (if is-dark?
-                                                        "text-[#9A978E] hover:text-[#D96B52]"
-                                                        "text-[#5F5D56] hover:text-[#B8432E]"))}
+                                                        "text-[#E0DCD2] hover:text-[#EB7B62]"
+                                                        "text-[#242320] hover:text-[#A8321D]"))}
                                          (if expanded? "−" "+")))))
 
                ;; Concise 1-line summary (clickable if expandable)
                (when summary
                  (d/p {:on-click (when expandable? on-toggle)
-                       :class (str "mt-2 text-sm leading-[1.68] max-w-[60ch] "
+                       :class (str "mt-2.5 text-[15.5px] sm:text-base font-medium leading-[1.72] max-w-[62ch] "
                                    (when expandable? "cursor-pointer ")
-                                   (if is-dark? "text-[#B2AFA5]" "text-[#4A4943]"))}
+                                   (if is-dark? "text-[#EFECE4]" "text-[#1A1917]"))}
                       summary))
 
                ;; Progressive disclosure: smooth accordion with full bullets + stack line
@@ -58,19 +58,19 @@
                  (d/div {:class "accordion-grid"
                          :data-open (if expanded? "true" "false")}
                         (d/div {:class "accordion-inner"}
-                               (d/div {:class (str "mt-4 pl-4 border-l space-y-3 "
-                                                   (if is-dark? "border-[#32322D]" "border-[#CFCBC0]"))}
-                                      (d/ul {:class "space-y-2"}
+                               (d/div {:class (str "mt-4 pl-4 border-l-2 space-y-3 "
+                                                   (if is-dark? "border-[#56544A]" "border-[#ABA697]"))}
+                                      (d/ul {:class "space-y-2.5"}
                                             (map-indexed
                                              (fn [idx bullet]
                                                (d/li {:key idx
-                                                      :class (str "text-[13.5px] leading-[1.68] "
-                                                                  (if is-dark? "text-[#C2BFB5]" "text-[#34332F]"))}
+                                                      :class (str "text-[15px] sm:text-[15.5px] font-medium leading-[1.72] "
+                                                                  (if is-dark? "text-[#F5F2EB]" "text-[#141311]"))}
                                                      bullet))
                                              bullets))
                                       (when stack
-                                        (d/p {:class (str "font-mono text-[11px] pt-1 "
-                                                          (if is-dark? "text-[#8E8B82]" "text-[#5F5D56]"))}
+                                        (d/p {:class (str "font-mono font-medium text-[12.5px] pt-1 "
+                                                          (if is-dark? "text-[#D0CCC1]" "text-[#383731]"))}
                                              stack)))))))))
 
 (defnc experience [{:keys [lang is-dark?]}]
@@ -91,27 +91,27 @@
                       (if all-expanded? #{} expandable-ids)))]
     (d/section {:id "experience"
                 :class (str "grid grid-cols-1 md:grid-cols-12 gap-y-6 md:gap-x-8 py-14 border-t "
-                            (if is-dark? "border-[#282824]" "border-[#DDDAD0]"))}
+                            (if is-dark? "border-[#3A3932]" "border-[#C7C2B5]"))}
                ;; Left 1/3 Label Column (grouped cleanly at top!)
                (d/div {:class "md:col-span-4 flex md:flex-col items-baseline md:items-start justify-between md:justify-start gap-2 md:gap-4"}
                       (d/div {}
-                             (d/h2 {:class (str "text-xs font-medium tracking-wide "
-                                                (if is-dark? "text-[#9A978E]" "text-[#5F5D56]"))}
+                             (d/h2 {:class (str "text-sm font-bold tracking-wide "
+                                                (if is-dark? "text-[#E6E2D8]" "text-[#1F1E1B]"))}
                                    (:label copy))
-                             (d/p {:class (str "font-mono text-[11px] tabular-nums mt-1 "
-                                               (if is-dark? "text-[#8E8B82]" "text-[#6B6961]"))}
+                             (d/p {:class (str "font-mono font-medium text-[13px] tabular-nums mt-1.5 "
+                                               (if is-dark? "text-[#D0CCC1]" "text-[#383731]"))}
                                   (:span copy)))
                       (d/button {:type "button"
                                  :on-click toggle-all
-                                 :class (str "font-mono text-[11px] underline decoration-1 underline-offset-4 transition-colors "
+                                 :class (str "font-mono font-semibold text-[13px] underline decoration-1 underline-offset-4 transition-colors "
                                              (if is-dark?
-                                               "text-[#9A978E] decoration-[#3A3934] hover:text-[#D96B52] hover:decoration-[#D96B52]"
-                                               "text-[#5F5D56] decoration-[#C8C4B8] hover:text-[#B8432E] hover:decoration-[#B8432E]"))}
+                                               "text-[#E6E2D8] decoration-[#8A867A] hover:text-[#EB7B62] hover:decoration-[#EB7B62]"
+                                               "text-[#1F1E1B] decoration-[#8A8577] hover:text-[#A8321D] hover:decoration-[#A8321D]"))}
                                 (if all-expanded? (:collapse-all copy) (:expand-all copy))))
 
                ;; Right 2/3 Editorial List (item-by-item staggered scroll reveal)
                (d/div {:class (str "md:col-span-8 group/list divide-y "
-                                   (if is-dark? "divide-[#22221E]" "divide-[#E4E1D8]"))}
+                                   (if is-dark? "divide-[#302F29]" "divide-[#D2CEC1]"))}
                       (map-indexed
                        (fn [idx item]
                          ($ reveal {:key (:id item)

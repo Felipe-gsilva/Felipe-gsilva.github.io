@@ -19,8 +19,16 @@
         lang (or (refx/use-sub [:app/lang]) "en")
         dark? (= theme "dark")
         progress-ref (hooks/use-ref nil)
+        crisp-grid-ref (hooks/use-ref nil)
+        blurred-grid-ref (hooks/use-ref nil)
+        light-layer-ref (hooks/use-ref nil)
+        header-glow-ref (hooks/use-ref nil)
+        veil-ref (hooks/use-ref nil)
+        raf-ref (hooks/use-ref nil)
         active-ref (hooks/use-ref "top")
-        [active-section set-active-section!] (hooks/use-state "top")]
+        [active-section set-active-section!] (hooks/use-state "top")
+        scrolled-ref (hooks/use-ref false)
+        [scrolled? set-scrolled!] (hooks/use-state false)]
 
     ;; Persist theme and toggle root .dark class
     (hooks/use-effect
@@ -39,7 +47,7 @@
       (set! (.. js/document -documentElement -lang) (if (= lang "pt") "pt-BR" "en"))
       (set! (.-title js/document) (get-in (i18n/get-copy lang) [:meta :title])))
 
-    ;; 1.5px reading progress hairline + deterministic ScrollSpy
+    ;; GPU-composited scroll progress, pre-blurred background cross-fade & ScrollSpy (rAF-throttled)
     (hooks/use-effect
       :once
       (let [root (.-documentElement js/document)
@@ -62,68 +70,129 @@
                                       acc))
                                   "top"
                                   section-ids))))
+            apply-scroll (fn []
+                           (reset! raf-ref nil)
+                           (let [scroll-y (or (.-scrollY js/window) 0)
+                                 doc-h (- (.-scrollHeight root) (.-innerHeight js/window))
+                                 ratio (if (pos? doc-h)
+                                         (min 1 (max 0 (/ scroll-y doc-h)))
+                                         0)
+                                 ;; Smoothstep across 0 -> 720px: stays crisp in header, melts smoothly into pre-blurred layer
+                                 raw-t (min 1 (max 0 (/ scroll-y 720)))
+                                 t (* raw-t raw-t (- 3 (* 2 raw-t)))
+                                 crisp-opacity (- 1 t)
+                                 blurred-opacity t
+                                 ribbon-opacity (- 1 (* t 0.55))
+                                 hero-glow-opacity (- 1 (* t 0.88))
+                                 veil-opacity (+ 0.14 (* t 0.86))
+                                 now-scrolled? (> scroll-y 24)]
+                             (when-let [bar @progress-ref]
+                               (set! (.. bar -style -transform) (str "scaleX(" ratio ")")))
+                             (when-let [cg @crisp-grid-ref]
+                               (set! (.. cg -style -opacity) (.toFixed crisp-opacity 3)))
+                             (when-let [bg @blurred-grid-ref]
+                               (set! (.. bg -style -opacity) (.toFixed blurred-opacity 3)))
+                             (when-let [ll @light-layer-ref]
+                               (set! (.. ll -style -opacity) (.toFixed ribbon-opacity 3)))
+                             (when-let [hg @header-glow-ref]
+                               (set! (.. hg -style -opacity) (.toFixed hero-glow-opacity 3)))
+                             (when-let [vl @veil-ref]
+                               (set! (.. vl -style -opacity) (.toFixed veil-opacity 3)))
+                             (when (not= now-scrolled? @scrolled-ref)
+                               (reset! scrolled-ref now-scrolled?)
+                               (set-scrolled! now-scrolled?)))
+                           (let [next-id (compute-active)]
+                             (when (not= next-id @active-ref)
+                               (reset! active-ref next-id)
+                               (set-active-section! next-id))))
             on-scroll (fn []
-                        (when-let [bar @progress-ref]
-                          (let [doc-h (- (.-scrollHeight root) (.-innerHeight js/window))
-                                ratio (if (pos? doc-h)
-                                        (min 1 (max 0 (/ (.-scrollY js/window) doc-h)))
-                                        0)]
-                            (set! (.. bar -style -transform) (str "scaleX(" ratio ")"))))
-                        (let [next-id (compute-active)]
-                          (when (not= next-id @active-ref)
-                            (reset! active-ref next-id)
-                            (set-active-section! next-id))))]
+                        (when-not @raf-ref
+                          (reset! raf-ref (.requestAnimationFrame js/window apply-scroll))))]
         (.addEventListener js/window "scroll" on-scroll #js {:passive true})
         (.addEventListener js/window "resize" on-scroll #js {:passive true})
-        (on-scroll)
+        (apply-scroll)
         (fn []
+          (when-let [id @raf-ref]
+            (.cancelAnimationFrame js/window id))
           (.removeEventListener js/window "scroll" on-scroll)
           (.removeEventListener js/window "resize" on-scroll))))
 
     (<>
      (d/div {:class (str "relative min-h-screen w-full font-sans overflow-x-clip transition-colors duration-200 "
                          (if dark?
-                           "bg-[#0E0E0D] text-[#EFECE5]"
-                           "bg-[#FAF9F5] text-[#141412]"))}
+                           "bg-[#0E0E0D] text-[#FAF8F4]"
+                           "bg-[#FAF9F5] text-[#0A0A09]"))}
 
             ;; Razor-thin scroll reading progress hairline
-            (d/div {:class "fixed top-0 left-0 right-0 h-[1.5px] z-50 pointer-events-none"}
+            (d/div {:class "fixed top-0 left-0 right-0 h-[2px] z-50 pointer-events-none"}
                    (d/div {:ref progress-ref
                            :style {:transform "scaleX(0)"
                                    :transformOrigin "0% 50%"}
                            :class (str "h-full w-full "
-                                       (if dark? "bg-[#D96B52]/90" "bg-[#B8432E]/90"))}))
+                                       (if dark? "bg-[#EB7B62]/95" "bg-[#A8321D]/95"))}))
 
-            ;; 1) Full-page archival drafting crosshair grid
-            (d/div {:aria-hidden "true"
+            ;; 1) Crisp living morphing micro-glyphs + header vermilion spotlight (fades out on scroll via GPU opacity)
+            (d/div {:ref crisp-grid-ref
+                    :aria-hidden "true"
+                    :style {:opacity "1"}
+                    :class "pointer-events-none fixed inset-0 z-0 overflow-hidden will-change-[opacity]"}
+                   (d/div {:class (str "absolute inset-0 glyph-tile glyph-cycle-a1 "
+                                       (if dark? "glyph-a1-dark" "glyph-a1-light"))})
+                   (d/div {:class (str "absolute inset-0 glyph-tile glyph-cycle-a2 "
+                                       (if dark? "glyph-a2-dark" "glyph-a2-light"))})
+                   (d/div {:class (str "absolute inset-0 glyph-tile glyph-cycle-b1 "
+                                       (if dark? "glyph-b1-dark" "glyph-b1-light"))})
+                   (d/div {:class (str "absolute inset-0 glyph-tile glyph-cycle-b2 "
+                                       (if dark? "glyph-b2-dark" "glyph-b2-light"))})
+                   ;; Static radial header spotlight on vermilion morphing glyphs (zero mask-position repaints)
+                   (d/div {:class "absolute inset-0 lit-grid-mask"}
+                          (d/div {:class (str "absolute inset-0 glyph-tile glyph-cycle-a1 "
+                                              (if dark? "lit-a1-dark" "lit-a1-light"))})
+                          (d/div {:class (str "absolute inset-0 glyph-tile glyph-cycle-a2 "
+                                              (if dark? "lit-a2-dark" "lit-a2-light"))})
+                          (d/div {:class (str "absolute inset-0 glyph-tile glyph-cycle-b1 "
+                                              (if dark? "lit-b1-dark" "lit-b1-light"))})
+                          (d/div {:class (str "absolute inset-0 glyph-tile glyph-cycle-b2 "
+                                              (if dark? "lit-b2-dark" "lit-b2-light"))})))
+
+            ;; 2) Pre-blurred depth-of-field micro-glyphs (baked into 128x128 tile; cross-fades in on scroll at 0 blur cost!)
+            (d/div {:ref blurred-grid-ref
+                    :aria-hidden "true"
+                    :style {:opacity "0"}
                     :class (str "pointer-events-none fixed inset-0 z-0 "
-                                (if dark? "drafting-grid-dark" "drafting-grid-light"))})
+                                (if dark? "glyph-blurred-dark" "glyph-blurred-light"))})
 
-            ;; 2) Wandering illuminated vermilion grid
-            (d/div {:aria-hidden "true"
+            ;; 3) Strengthened header ambient glow + transform-only drifting optical ribbons (no CSS blur filter!)
+            (d/div {:ref header-glow-ref
+                    :aria-hidden "true"
+                    :style {:opacity "1"}
                     :class (str "pointer-events-none fixed inset-0 z-0 "
-                                (if dark? "lit-grid-dark" "lit-grid-light"))})
+                                (if dark? "header-glow-dark" "header-glow-light"))})
 
-            ;; 3) Soft wide optical light ribbons
-            (d/div {:aria-hidden "true"
+            (d/div {:ref light-layer-ref
+                    :aria-hidden "true"
+                    :style {:opacity "1"}
                     :class "pointer-events-none fixed inset-0 z-0 overflow-hidden"}
                    (d/div {:class (str "light-ribbon "
                                        (if dark? "light-ribbon-1-dark" "light-ribbon-1-light"))})
                    (d/div {:class (str "light-ribbon "
                                        (if dark? "light-ribbon-2-dark" "light-ribbon-2-light"))}))
 
-            ;; 4) Subtle paper/film grain to eliminate gradient banding
-            (d/div {:aria-hidden "true"
-                    :class (str "pointer-events-none fixed inset-0 z-0 grain-overlay "
-                                (if dark? "opacity-[0.032]" "opacity-[0.025]"))})
+            ;; 4) Feathered reading veil (subtle in header, intensifies on scroll for effortless body readability)
+            (d/div {:ref veil-ref
+                    :aria-hidden "true"
+                    :style {:opacity "0.14"}
+                    :class (str "pointer-events-none fixed inset-0 z-[1] "
+                                (if dark? "reading-veil-dark" "reading-veil-light"))})
 
-            ;; Vertical Left Nav Rail (xl+) & Sticky Compact Mobile/Tablet Bar (< xl)
+            ;; Vertical Left Nav Rail (xl+) & Seamless Sticky Mobile/Tablet Bar (< xl)
             ($ nav-rail {:lang lang
                          :is-dark? dark?
-                         :active-section active-section})
+                         :active-section active-section
+                         :scrolled? scrolled?})
 
             ;; Main editorial monograph container
-            (d/div {:class "relative z-10 max-w-[920px] mx-auto px-6 sm:px-10"}
+            (d/div {:class "relative z-10 max-w-[960px] mx-auto px-6 sm:px-10"}
                    ($ masthead {:lang lang :is-dark? dark?})
                    (d/main {}
                            ($ experience {:lang lang :is-dark? dark?})

@@ -10,15 +10,15 @@
         edu (:education copy)
         skills (:skills copy)
         comm (:community copy)
-        rule-class (if is-dark? "border-[#282824]" "border-[#DDDAD0]")
-        divide-class (if is-dark? "divide-[#22221E]" "divide-[#E4E1D8]")]
+        rule-class (if is-dark? "border-[#3A3932]" "border-[#C7C2B5]")
+        divide-class (if is-dark? "divide-[#302F29]" "divide-[#D2CEC1]")]
     (<>
      ;; Education Row (1/3 + 2/3)
      (d/section {:id "education"
                  :class (str "grid grid-cols-1 md:grid-cols-12 gap-y-6 md:gap-x-8 py-14 border-t " rule-class)}
                 (d/div {:class "md:col-span-4"}
-                       (d/h2 {:class (str "text-xs font-medium tracking-wide "
-                                          (if is-dark? "text-[#9A978E]" "text-[#5F5D56]"))}
+                       (d/h2 {:class (str "text-sm font-bold tracking-wide "
+                                          (if is-dark? "text-[#E6E2D8]" "text-[#1F1E1B]"))}
                              (:label edu)))
                 (d/div {:class (str "md:col-span-8 divide-y " divide-class)}
                        (map-indexed
@@ -29,19 +29,19 @@
                              (d/article {:class "space-y-2"}
                                         (d/div {:class "flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1"}
                                                (d/div {:class "flex flex-wrap items-baseline gap-x-2"}
-                                                      (d/h3 {:class (str "font-medium text-[15px] "
-                                                                         (if is-dark? "text-[#EFECE5]" "text-[#141412]"))}
+                                                      (d/h3 {:class (str "font-bold text-[17px] sm:text-[18px] "
+                                                                         (if is-dark? "text-[#FFFFFF]" "text-[#090908]"))}
                                                             degree)
-                                                      (d/span {:class (str "text-sm "
-                                                                           (if is-dark? "text-[#9A978E]" "text-[#5F5D56]"))}
+                                                      (d/span {:class (str "text-[15.5px] font-medium "
+                                                                           (if is-dark? "text-[#E0DCD2]" "text-[#262521]"))}
                                                               (str "· " institution)))
-                                               (d/span {:class (str "font-mono text-xs tabular-nums flex-shrink-0 "
-                                                                    (if is-dark? "text-[#8E8B82]" "text-[#5F5D56]"))}
+                                               (d/span {:class (str "font-mono font-medium text-[13px] tabular-nums flex-shrink-0 "
+                                                                    (if is-dark? "text-[#D0CCC1]" "text-[#383731]"))}
                                                        period))
-                                        (d/p {:class (str "text-sm leading-[1.68] max-w-[60ch] "
-                                                          (if is-dark? "text-[#B2AFA5]" "text-[#4A4943]"))}
-                                             (d/span {:class (str "font-medium mr-1.5 "
-                                                                  (if is-dark? "text-[#D4D1C7]" "text-[#22211E]"))}
+                                        (d/p {:class (str "text-[15.5px] sm:text-base font-medium leading-[1.72] max-w-[62ch] "
+                                                          (if is-dark? "text-[#EFECE4]" "text-[#1A1917]"))}
+                                             (d/span {:class (str "font-bold mr-1.5 "
+                                                                  (if is-dark? "text-[#FFFFFF]" "text-[#090908]"))}
                                                      detail-label)
                                              detail))))
                         (:degrees edu))))
@@ -50,21 +50,21 @@
      (d/section {:id "skills"
                  :class (str "grid grid-cols-1 md:grid-cols-12 gap-y-6 md:gap-x-8 py-14 border-t " rule-class)}
                 (d/div {:class "md:col-span-4"}
-                       (d/h2 {:class (str "text-xs font-medium tracking-wide "
-                                          (if is-dark? "text-[#9A978E]" "text-[#5F5D56]"))}
+                       (d/h2 {:class (str "text-sm font-bold tracking-wide "
+                                          (if is-dark? "text-[#E6E2D8]" "text-[#1F1E1B]"))}
                              (:label skills)))
                 (d/div {:class (str "md:col-span-8 divide-y " divide-class)}
                        (map-indexed
                         (fn [idx {:keys [id label items]}]
                           ($ reveal {:key id
                                      :delay-ms (* idx 50)
-                                     :class "py-3.5 first:pt-0 last:pb-0"}
+                                     :class "py-4 first:pt-0 last:pb-0"}
                              (d/div {:class "grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 items-baseline"}
-                                    (d/span {:class (str "sm:col-span-4 font-mono text-xs "
-                                                         (if is-dark? "text-[#8E8B82]" "text-[#5F5D56]"))}
+                                    (d/span {:class (str "sm:col-span-4 font-mono font-semibold text-[13px] "
+                                                         (if is-dark? "text-[#D0CCC1]" "text-[#383731]"))}
                                             label)
-                                    (d/span {:class (str "sm:col-span-8 text-sm leading-[1.65] "
-                                                         (if is-dark? "text-[#CBC8BE]" "text-[#2D2C28]"))}
+                                    (d/span {:class (str "sm:col-span-8 text-[15.5px] sm:text-base font-medium leading-[1.68] "
+                                                         (if is-dark? "text-[#F5F2EB]" "text-[#141311]"))}
                                             items))))
                         (:groups skills))))
 
@@ -72,8 +72,8 @@
      (d/section {:id "community"
                  :class (str "grid grid-cols-1 md:grid-cols-12 gap-y-6 md:gap-x-8 py-14 border-t " rule-class)}
                 (d/div {:class "md:col-span-4"}
-                       (d/h2 {:class (str "text-xs font-medium tracking-wide "
-                                          (if is-dark? "text-[#9A978E]" "text-[#5F5D56]"))}
+                       (d/h2 {:class (str "text-sm font-bold tracking-wide "
+                                          (if is-dark? "text-[#E6E2D8]" "text-[#1F1E1B]"))}
                              (:label comm)))
                 (d/div {:class "md:col-span-8"}
                        ($ reveal {}
@@ -83,17 +83,17 @@
                                                (d/a {:href (:url comm)
                                                      :target "_blank"
                                                      :rel "noopener noreferrer"
-                                                     :class (str "font-serif text-lg underline decoration-1 underline-offset-4 transition-colors "
+                                                     :class (str "font-serif font-bold text-[1.25rem] underline decoration-1 underline-offset-4 transition-colors "
                                                                  (if is-dark?
-                                                                   "text-[#EFECE5] decoration-[#3D3C37] hover:text-[#D96B52] hover:decoration-[#D96B52]"
-                                                                   "text-[#141412] decoration-[#C8C4B8] hover:text-[#B8432E] hover:decoration-[#B8432E]"))}
+                                                                   "text-[#FFFFFF] decoration-[#8A867A] hover:text-[#EB7B62] hover:decoration-[#EB7B62]"
+                                                                   "text-[#090908] decoration-[#8A8577] hover:text-[#A8321D] hover:decoration-[#A8321D]"))}
                                                     (str (:name comm) " ↗"))
-                                               (d/span {:class (str "text-sm "
-                                                                    (if is-dark? "text-[#A8A59B]" "text-[#5F5D56]"))}
+                                               (d/span {:class (str "text-[15.5px] font-medium "
+                                                                    (if is-dark? "text-[#E6E2D8]" "text-[#22211D]"))}
                                                        (str "— " (:role comm))))
-                                        (d/span {:class (str "font-mono text-xs tabular-nums "
-                                                             (if is-dark? "text-[#8E8B82]" "text-[#5F5D56]"))}
+                                        (d/span {:class (str "font-mono font-medium text-[13px] tabular-nums "
+                                                             (if is-dark? "text-[#D0CCC1]" "text-[#383731]"))}
                                                 (:period comm)))
-                                 (d/p {:class (str "text-sm leading-[1.68] max-w-[58ch] "
-                                                   (if is-dark? "text-[#B2AFA5]" "text-[#4A4943]"))}
+                                 (d/p {:class (str "text-[15.5px] sm:text-base font-medium leading-[1.72] max-w-[60ch] "
+                                                   (if is-dark? "text-[#EFECE4]" "text-[#1A1917]"))}
                                       (:description comm)))))))))
